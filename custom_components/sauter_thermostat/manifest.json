@@ -1,0 +1,10 @@
+{
+  "domain": "sauter_thermostat",
+  "name": "Sauter thermostat",
+  "codeowners": ["@a-legrand"],
+  "dependencies": ["frontend", "http", "overkiz", "sauter_refresh"],
+  "documentation": "https://github.com/a-legrand/ha-sauter-thermostat",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.2.0"
+}

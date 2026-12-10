@@ -1,0 +1,13 @@
+refresh:
+  name: Refresh heaters
+  description: Ask the heaters to report their current states to Cozytouch.
+  fields:
+    entity_id:
+      name: Heaters
+      description: Overkiz climate entities to refresh.
+      required: true
+      selector:
+        entity:
+          integration: overkiz
+          domain: climate
+          multiple: true

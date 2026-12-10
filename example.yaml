@@ -1,0 +1,20 @@
+# To be placed in a package, e.g. /config/packages/radiateurs.yaml
+sauter_refresh:
+
+climate:
+  - platform: sauter_thermostat
+    name: Chauffage chambre
+    unique_id: sauter_thermostat_chambre
+    heater: climate.radiateur_1
+    comfort: number.radiateur_1_comfort_room_temperature
+
+automation:
+  - id: radiateurs_relecture_periodique
+    alias: Radiateurs - relecture périodique
+    triggers:
+      - trigger: time_pattern
+        minutes: "17"
+    actions:
+      - action: sauter_refresh.refresh
+        data:
+          entity_id: climate.radiateur_1
