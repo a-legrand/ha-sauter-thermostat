@@ -55,9 +55,19 @@ class SauterInternalSetpoint extends HTMLElement {
 
 // Named by the custom_ui_more_info attribute of the thermostats: the standard
 // climate dialog, followed by the internal setpoint.
+const MORE_INFO_PROPERTIES = ["hass", "stateObj", "entry", "editMode", "data"];
+
 class SauterMoreInfo extends HTMLElement {
   connectedCallback() {
     if (this._content) return;
+    // Set before this script was loaded, they would hide the accessors below.
+    for (const name of MORE_INFO_PROPERTIES) {
+      if (Object.hasOwn(this, name)) {
+        const value = this[name];
+        delete this[name];
+        this[name] = value;
+      }
+    }
     this.style.cssText = "display:flex;flex-direction:column;flex:1;width:100%;";
     this._content = document.createElement("more-info-content");
     this._content.style.cssText = "display:flex;flex-direction:column;flex:1;";
@@ -81,7 +91,7 @@ class SauterMoreInfo extends HTMLElement {
     this._setpoint.hass = this._hass;
   }
 }
-for (const name of ["hass", "stateObj", "entry", "editMode", "data"]) {
+for (const name of MORE_INFO_PROPERTIES) {
   Object.defineProperty(SauterMoreInfo.prototype, name, {
     get() {
       return this[`_${name}`];
