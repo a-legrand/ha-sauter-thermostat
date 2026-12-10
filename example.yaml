@@ -1,6 +1,4 @@
 # To be placed in a package, e.g. /config/packages/radiateurs.yaml
-sauter_refresh:
-
 climate:
   - platform: sauter_thermostat
     name: Chauffage chambre
@@ -15,6 +13,6 @@ automation:
       - trigger: time_pattern
         minutes: "17"
     actions:
-      - action: sauter_refresh.refresh
+      - action: sauter_thermostat.refresh
         data:
           entity_id: climate.radiateur_1

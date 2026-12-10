@@ -12,12 +12,12 @@ import logging
 from pyoverkiz.models import Action, Command
 import voluptuous as vol
 
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv, entity_registry as er
-from homeassistant.helpers.typing import ConfigType
 
-DOMAIN = "sauter_refresh"
+from .const import DOMAIN, SERVICE_REFRESH
+
 OVERKIZ_DOMAIN = "overkiz"
 
 _LOGGER = logging.getLogger(__name__)
@@ -31,13 +31,11 @@ REFRESH_COMMANDS = (
     "refreshCurrentWorkingRate",
 )
 
-SERVICE_REFRESH = "refresh"
 SERVICE_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids})
 
-CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 
-
-async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+@callback
+def async_register_refresh(hass: HomeAssistant) -> None:
     """Register the refresh service."""
 
     async def async_refresh(call: ServiceCall) -> None:
@@ -67,7 +65,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             ]
             try:
                 await client.execute_action_group(
-                    actions=actions, label="Home Assistant - sauter_refresh"
+                    actions=actions, label="Home Assistant - sauter_thermostat"
                 )
             except Exception as err:
                 raise HomeAssistantError(f"Refresh failed: {err}") from err
@@ -76,4 +74,3 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.services.async_register(
         DOMAIN, SERVICE_REFRESH, async_refresh, schema=SERVICE_SCHEMA
     )
-    return True

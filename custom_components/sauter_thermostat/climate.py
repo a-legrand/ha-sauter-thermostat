@@ -46,6 +46,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import async_call_later, async_track_state_change_event
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from .const import DOMAIN, SERVICE_REFRESH
+
 _LOGGER = logging.getLogger(__name__)
 
 CONF_HEATER = "heater"
@@ -212,8 +214,8 @@ class SauterThermostat(ClimateEntity):
         self._cancel_refresh = None
         try:
             await self.hass.services.async_call(
-                "sauter_refresh",
-                "refresh",
+                DOMAIN,
+                SERVICE_REFRESH,
                 {ATTR_ENTITY_ID: [self._heater]},
                 blocking=True,
             )
