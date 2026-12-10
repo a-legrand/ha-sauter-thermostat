@@ -7,9 +7,9 @@ In auto mode, the Overkiz slider sets a temporary override of the setpoint the
 heater is currently applying. Here the slider sets the **comfort temperature**,
 the one shown on the heater, and the heater keeps handling its eco reductions.
 
-It also provides a card feature showing the setpoint the heater is applying
-right now, and a `sauter_thermostat.refresh` action asking the heaters to report
-their state, as changes made on a heater are not pushed.
+It also shows the setpoint the heater is applying right now, in the more-info
+dialog and as a card feature. A `sauter_thermostat.refresh` action asks the
+heaters to report their state, as changes made on a heater are not pushed.
 
 ## Installation
 

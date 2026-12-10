@@ -118,6 +118,7 @@ def _auto_level(
 class SauterThermostat(ClimateEntity):
     """Thermostat exposing the comfort setpoint as its only temperature."""
 
+    _unrecorded_attributes = frozenset({"custom_ui_more_info"})
     _attr_should_poll = False
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.AUTO, HVACMode.HEAT, HVACMode.OFF]
@@ -196,6 +197,7 @@ class SauterThermostat(ClimateEntity):
         self._attr_extra_state_attributes = {
             "niveau": level,
             "consigne_effective": effective,
+            "custom_ui_more_info": "sauter-more-info",
         }
 
     @callback
